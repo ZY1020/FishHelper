@@ -1,0 +1,19 @@
+:root{font:16px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif;color:#142f32;background:#f4f8f7}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px 18px;background:radial-gradient(ellipse at 50% 5%,#deefe9,transparent 64%)}
+main{width:min(100%,560px)}header,li,footer{display:flex;align-items:center;gap:14px}
+header{margin:0 5px 21px}header strong{font-size:30px;letter-spacing:-1px}header span{margin-left:auto;font-size:14px;color:#41655f}img{object-fit:contain;border-radius:15px}
+section{background:white;border:1px solid #d9e7e4;border-radius:24px;padding:clamp(20px,5vw,38px);box-shadow:0 18px 55px #10372e0c}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:-.5px}p,small,details{color:#516967}p{margin:0;font-size:15px}
+ul{padding:0;margin:26px 0;border-block:1px solid #e2ebe8}li{padding:19px 0}li+li{border-top:1px solid #edf2f1}
+li svg{width:23px;height:23px;flex:none;fill:none;stroke:#087563;stroke-width:1.7;stroke-linecap:round}
+small{display:block;font-size:13px}li span{margin-left:auto;font-size:13px;white-space:nowrap;color:#536462;background:#f0f4f3;border-radius:16px;padding:4px 12px}
+[data-state=ready]{background:#e0f6eb;color:#08664d}[data-state=starting]{color:#7a5200;background:#fff3cf}
+[data-state=starting]::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid #d0a14b;border-top-color:transparent;margin-right:6px;animation:spin 1s linear infinite}
+body{font:inherit}
+@keyframes spin{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){[data-state=starting]::before{animation:none}}
+[data-state=occupied],[data-state=failed],[data-state=other]{background:#fff0e9;color:#a13a21}
+button,a{cursor:pointer;color:#087563;font:inherit;background:none;border:none;padding:0;text-decoration:none}
+button:hover,a:hover,summary:hover{text-decoration:underline}#start{display:block;background:#087563;color:white;border-radius:12px;font-size:17px;font-weight:700;width:100%;padding:14px;text-decoration:none}#start:hover{background:#055e50}button:disabled{cursor:wait;opacity:.65}
+footer{justify-content:space-between;font-size:14px;margin-top:16px;flex-wrap:wrap}
+details{margin-top:21px;font-size:13px}summary{cursor:pointer}details p{font-size:13px;margin-top:10px}code{overflow-wrap:anywhere}
+@media(max-width:440px){li svg,header span{display:none}li{gap:6px}header strong{font-size:26px}li span{padding:4px 9px}h1{font-size:23px}}

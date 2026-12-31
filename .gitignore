@@ -1,5 +1,42 @@
-#忽略编译器配置
+# Local configuration, private keys, credentials and development tools
 .idea/
+.vscode/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+*.log
+*.bak
+*.sqlite*
+*.db
+*.db-shm
+*.db-wal
+*.dump
+*.sql.gz
+*.har
+cookies*.json
+storage_state*.json
+storageState*.json
+.hermes/
+hermes.config.yaml
+private/
+*.local.*
 
-#忽略本地数据上传
-data/
+# Local captures, browser profiles, model weights and generated reports
+**/data/*
+!/data/start-bge-m3.cmd
+!/data/start-fishhelper-bge.cmd
+/reports/
+/exports/
+/screenshots/
+/downloads/

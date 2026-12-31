@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FishHelper 选品工作台</title>
+  <link rel="icon" href="/workbench-logo.png" type="image/png">
+  <link rel="stylesheet" href="/workbench.css">
+  <script defer src="/workbench.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 7h9m5 0h4M3 17h4m5 0h9M17 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M12 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0M16 16l5 5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+    <symbol id="i-write" viewBox="0 0 24 24"><path d="m3 21 4.5-1L20 7.5a2.5 2.5 0 0 0-3.5-3.5L4 16.5 3 21ZM14 6.5 17.5 10M13 21h8"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 4v16h18M7 14l5-6 4 3 5-6M16 5h5v5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5v4"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M3 5h7v14H3zM14 5h7v14h-7zM5 9h3m8 0h3M5 12h2m9 0h2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1.5 6M20 5v6h-6"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><path d="M3 4h18v13H3zM8 21h8m-4-4v4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 5 8 9 10 4-2 9-5 9-10V6zM8 12l3 3 5-6"/></symbol>
+  </defs></svg>
+  <header class="topbar">
+    <div class="frame">
+      <a class="brand" href="/workbench" aria-label="FishHelper 工作台"><img src="/workbench-logo.png" width="72" height="66" alt=""><span>Fish<span>Helper</span></span></a>
+      <nav aria-label="主导航">
+        <a href="/workbench" data-view="home"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>调研工作台</a>
+        <a href="/workbench?view=history" data-view="history"><svg class="ico" aria-hidden="true"><use href="#i-history"/></svg>最近任务</a>
+        <a href="/workbench?view=knowledge" data-view="knowledge"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>商品文案知识库</a>
+        <a href="/workbench?view=settings" data-view="settings"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg>连接设置</a>
+      </nav>
+    </div>
+  </header>
+  <main class="frame">
+    <div id="notice" role="alert" hidden></div>
+    <div id="locked" class="panel" hidden><strong></strong><p>请先连接本机助手，连接后会自动返回本页。</p><a href="/workbench?view=settings" class="primary">前往连接设置 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    <section data-page="home" id="home">
+      <div class="intro">
+        <h1>想调研什么商品<span>？</span></h1>
+        <p>告诉我商品、时间范围和你关心的信息，我会整理成带来源的对比报告。</p>
+      </div>
+      <section class="panel" id="research">
+        <form id="research-form">
+          <textarea id="query" rows="3" aria-label="调研需求" maxlength="2000" placeholder="例如，帮我在闲鱼找最近 3 个月的围巾，比较品牌、价格和材质…" required></textarea>
+          <div class="row">
+            <div class="tools">
+              <select id="mode" aria-label="选择调研数据源">
+                <option value="browser">半自动采集</option><option value="live">正式资料库</option>
+                <option value="demo">演示样本</option>
+              </select>
+              <select id="crawl-site" aria-label="选择平台" hidden>
+                <option value="both">按需求选择平台</option><option value="xianyu">仅闲鱼</option><option value="1688">仅 1688</option>
+              </select>
+              <button type="button" class="subtle" id="material-toggle" aria-controls="material" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg> 添加商品</button>
+            </div>
+            <button type="submit" id="submit"><span id="submit-text">连接助手</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </form>
+        <div id="saved" role="status"></div>
+      </section>
+      <div class="source-line"><span id="connection-dot"></span><span id="source-settings" aria-live="polite"></span></div>
+      <div class="example-title">试试这些调研需求</div>
+      <div class="examples">
+        <button data-query="帮我收集最近 3 个月围巾的品牌、销量、材质和价格。"><span class="sample-name"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span>市场调研<svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></span><span>帮我收集最近 3 个月围巾的品牌、销量、材质和价格。</span></button>
+        <button data-query="对比吹风机的线长、电机转速、发货时间和质保条件。"><span class="sample-name"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-compare"/></svg></span>商品对比<svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></span><span>对比吹风机的线长、电机转速、发货时间和质保条件。</span></button>
+        <button data-query="找售价 30 到 60 元的宿舍免打孔桌边收纳，对照 1688 货源。"><span class="sample-name"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg></span>寻找货源<svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></span><span>找售价 30 到 60 元的宿舍免打孔桌边收纳，对照 1688 货源。</span></button>
+      </div>
+    </section>
+    <section id="recent" data-page="history" hidden>
+      <div class="heading"><div><h1>最近任务</h1><p>查看最近 20 个任务，继续未完成的调研。</p></div><a class="primary" href="/workbench"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg> 新建调研</a></div>
+      <div class="panel history-panel">
+        <div class="row filters">
+          <label class="search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input id="history-query" type="search" placeholder="搜索需求或任务 ID" aria-label="搜索任务"></label>
+          <div class="tools"><select id="history-filter" aria-label="任务状态"><option value="">全部状态</option><option value="working">进行中</option><option value="waiting">待补充</option><option value="completed">已完成</option><option value="failed">失败</option></select>
+          <button id="refresh-history" class="secondary"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg> 刷新</button></div>
+        </div>
+        <div id="history-list" aria-live="polite"></div>
+      </div>
+      <details><summary>按任务 ID 打开</summary>
+        <form id="open-form" class="tools"><input id="task-id" placeholder="粘贴任务 ID" aria-label="任务 ID" required><button>查看任务</button></form>
+      </details>
+    </section>
+    <section data-page="knowledge" id="knowledge" hidden>
+      <div class="heading"><div><h1>商品文案知识库</h1><p>直接说出想写的商品，也可以先查资料，选中一件商品再起草。</p></div></div>
+      <section id="writer" class="panel" aria-labelledby="writer-title">
+        <div class="row">
+          <h2 id="writer-title"><svg class="ico" aria-hidden="true"><use href="#i-write"/></svg>写商品文案</h2>
+          <button id="writer-example" type="button" class="subtle">试试围巾示例</button>
+        </div>
+        <form id="writer-form">
+          <div id="writer-selection" class="row" hidden>
+            <span></span><button id="writer-unpin" type="button" class="subtle">取消指定</button>
+          </div>
+          <textarea id="writer-query" rows="3" maxlength="2000" required aria-label="文案需求" placeholder="例如，帮我写一份围巾的闲鱼文案，面向上班族，突出秋冬通勤搭配，语气自然一点。"></textarea>
+          <div class="row">
+            <small>点击生成后，需求和相关资料片段将交给 DeepSeek。仅生成草稿，不会发布。</small>
+            <button id="writer-submit" type="submit">生成文案<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </form>
+        <p id="writer-status" role="status" hidden></p>
+        <div id="writer-output" hidden>
+          <div class="row">
+            <h3>文案草稿</h3>
+            <button type="button" class="secondary" id="writer-copy">复制整篇</button>
+          </div>
+          <div class="draft-layout">
+            <div class="draft-fields">
+              <label>标题<input id="draft-title" type="text"></label>
+              <label>正文<textarea id="draft-body" rows="8"></textarea></label>
+              <label>话题标签<input id="draft-tags" type="text"></label>
+              <small>可直接编辑，复制时只包含标题、正文和话题标签。刷新前请先复制。</small>
+              <textarea id="draft-manual" rows="6" aria-label="手动复制整篇文案" readonly hidden></textarea>
+            </div>
+            <aside class="draft-notes">
+              <h3>发布前核对</h3>
+              <ul id="draft-checks"></ul>
+              <h3>本次参考</h3>
+              <p id="draft-method"></p>
+              <div id="draft-products"></div>
+              <details id="draft-guidance"><summary></summary><div></div></details>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <div class="panel" id="knowledge-search">
+        <h2><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>查找资料</h2>
+        <form id="knowledge-form" class="tools">
+          <label class="search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="knowledge-query" maxlength="120" aria-label="知识库关键词" placeholder="搜索商品名、别称或场景，例如 CK 围脖、冬天上班路上脖子冷"></label>
+          <button type="submit">搜索</button>
+        </form>
+        <div id="alias-options" hidden>
+          <label><input type="checkbox" id="smart-aliases" checked aria-describedby="alias-privacy">智能扩词</label>
+          <span id="alias-privacy">搜索陌生品类时，将本次搜索词发给 DeepSeek 查找别称。关闭后仍可使用已学别称。</span>
+        </div>
+        <div class="tabs" role="group" aria-label="知识分类"><button data-library="products" aria-pressed="true">商品资料</button><button data-library="copy" aria-pressed="false">文案参考</button></div>
+        <p id="knowledge-hint">可用商品别称或描述使用场景。输入关键词后按回车查看结果。</p>
+        <div id="knowledge-results" aria-live="polite"></div>
+      </div>
+    </section>
+    <section id="settings" data-page="settings" hidden>
+      <div class="heading"><div><h1>连接设置</h1><p>管理本机助手的连接和数据来源。</p></div></div>
+      <div class="settings-grid">
+        <section class="panel"><div class="row"><h2><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg> 本机助手</h2><span class="badge" id="connected" role="status">未连接</span></div>
+          <form id="connect">
+            <label for="token">本地服务令牌</label>
+            <input id="token" type="password" required autocomplete="off" placeholder="输入 FishHelper 服务令牌">
+            <p>使用 <code>backend/.env</code> 中的 <code>FISHHELPER_API_TOKEN</code>。请勿填写 DeepSeek 密钥或平台密码。</p>
+            <div class="tools"><button type="submit" id="connect-btn">连接助手</button><button class="secondary" id="disconnect" type="button" hidden>断开连接</button></div>
+          </form>
+          <div class="privacy"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg> 令牌只保存在当前标签页会话中。</div>
+        </section>
+        <aside class="panel"><h2>服务信息</h2><dl id="service-info">
+          <dt>本地地址</dt><dd id="address"></dd>
+          <dt>资料检索</dt><dd id="engine">待连接</dd>
+          <dt>已配置的平台接口</dt><dd id="platform-info">待连接</dd>
+        </dl><p>半自动采集使用独立的 Chrome 任务窗口。请在窗口内自行登录，工作台不会读取日常浏览器的登录信息。</p></aside>
+      </div>
+    </section>
+    <section id="task" data-page="task" hidden>
+      <div class="heading"><a class="back" href="/workbench?view=history">← 最近任务</a><a class="primary" href="/workbench"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg> 新建调研</a></div>
+      <section class="panel" id="progress" hidden aria-labelledby="progress-heading">
+        <div class="row"><h2 id="progress-heading">调研任务</h2><button class="secondary" id="edit">修改需求</button></div>
+        <p id="original"></p><p id="status" role="status"></p>
+        <dl id="plan"></dl>
+        <form id="capture-form" hidden>
+          <section id="window-panel" aria-labelledby="window-title">
+            <div class="row">
+              <h3 id="window-title">1　准备网页并采集</h3>
+              <div class="tools">
+                <button type="button" id="detect-window" class="secondary"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>重新检测网页</button>
+                <button type="button" id="close-window" class="subtle" hidden>关闭任务窗口</button>
+              </div>
+            </div>
+            <p>在独立 Chrome 窗口登录，保留平台首页或搜索页，再回到这里继续。只检测本任务的窗口。</p>
+            <div id="window-sites"></div>
+            <small>读取列表后会依次打开商品详情页，提取每件商品的相册，最多 10 张。取图时请保留任务窗口。</small>
+            <p id="window-note" role="status"></p>
+            <button id="skip-gallery" class="secondary" type="button" hidden>跳过剩余取图</button>
+            <small>提交分析后，或连续 15 分钟未在此处操作，任务窗口会关闭。请仅在该窗口处理本次调研。</small>
+          </section>
+          <details id="manual-capture">
+            <summary>无法读取网页？手动搜索并粘贴商品</summary>
+            <div id="capture-links" class="platform-links"></div>
+            <p>链接会在日常浏览器打开。复制带链接的商品卡片，或将单件商品网址和文案粘贴在一起。请勿包含账号、订单或联系方式。</p>
+            <textarea id="paste" aria-label="粘贴商品卡片" placeholder="按 Ctrl+V 粘贴卡片，或输入单件商品链接和文案"></textarea>
+            <button type="button" class="secondary" id="parse-text">识别文本和链接</button>
+          </details>
+          <h3>2　核对商品 <span id="capture-count"></span></h3>
+          <p id="capture-hint" role="status"></p>
+          <div id="capture-list"></div>
+          <p>每个平台最多 10 件。提交后商品文字交给 DeepSeek 分析，原文、图片链接和来源保存在本机。刷新会清空未提交内容。</p>
+          <button id="send-capture" type="submit" disabled>提交 0 件商品</button>
+        </form>
+        <form id="clarify-form" hidden>
+          <label for="answer" id="question"></label>
+          <p>在这里补充条件，助手会保留前面的需求。</p><input id="answer" maxlength="2000" required>
+          <button type="submit">提交答复</button>
+        </form>
+      </section>
+      <section class="panel" id="report" hidden aria-label="候选报告"></section>
+
+    </section>
+  </main>
+  <dialog id="material" aria-labelledby="material-heading" closedby="any">
+    <form id="material-form">
+      <header class="row">
+        <h2 id="material-heading"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg></span>添加商品</h2>
+        <button type="button" id="material-close" aria-label="关闭添加商品弹窗"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </header>
+      <div class="material-fields">
+        <label>商品标题<input id="material-title" autofocus required maxlength="120" placeholder="例如，秋冬加厚羊毛围巾"></label>
+        <div class="material-pair">
+          <label>商品平台<select id="material-platform"><option value="xianyu">闲鱼</option><option value="1688">1688</option></select></label>
+          <label>标价（元）<span>选填</span><input id="material-price" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+        </div>
+        <label>原始商品文案<textarea id="material-copy" required rows="4" maxlength="20000" placeholder="粘贴商品描述、规格、卖点等原文"></textarea></label>
+        <label>来源链接<span>选填</span><input id="material-url" type="url" placeholder="所选平台的 HTTPS 商品详情页链接"></label>
+        <label>图片链接<span>选填</span><textarea id="material-images" rows="2" placeholder="每行一个 HTTPS 图片链接，最多 10 张"></textarea></label>
+        <p>商品将保存到正式资料库。来源链接仅用于溯源。调研时相关文字会发送给 DeepSeek，请勿填写个人信息。</p>
+      </div>
+      <footer>
+        <p id="material-error" role="alert"></p>
+        <div class="tools">
+          <button type="button" id="material-cancel" class="secondary">取消</button>
+          <button type="submit" id="material-save">保存商品</button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+</body>
+</html>

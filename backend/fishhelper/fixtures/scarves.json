@@ -1,0 +1,20 @@
+[
+  {
+    "sample_id": "demo-scarf-01", "source_ref": "fixture://xianyu/scarf-01",
+    "source_kind": "synthetic_fixture", "platform": "xianyu", "observed_at": "2026-12-28T08:00:00+08:00",
+    "title": "燕麦色羊毛围巾", "brand": "示例品牌 A", "sample_price_yuan": 69,
+    "description_reference": "纯色长款，细流苏收边。可绕两圈，适合冬季通勤。",
+    "specs": {"材质": "羊毛", "尺寸": "180 × 30 cm", "颜色": "燕麦色"},
+    "tags": ["围巾", "羊毛", "通勤", "流苏"], "image_reference_notes": [],
+    "sales": {"displayed_text": "累计已售 108 件（模拟）"}
+  },
+  {
+    "sample_id": "demo-scarf-02", "source_ref": "fixture://1688/scarf-02",
+    "source_kind": "synthetic_fixture", "platform": "1688", "observed_at": "2026-12-28T08:00:00+08:00",
+    "title": "格纹加宽围巾披肩", "brand": "示例品牌 B", "sample_price_yuan": 23,
+    "description_reference": "蓝灰格纹，展开可作披肩。两件起批，可混色。",
+    "specs": {"材质": "涤纶", "尺寸": "190 × 65 cm", "颜色": "蓝灰"},
+    "tags": ["围巾", "格纹", "披肩"], "image_reference_notes": [],
+    "sales": {"window": {"start": "2026-09-28", "end": "2026-12-28"}, "units": 52}
+  }
+]

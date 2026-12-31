@@ -1,47 +1,25 @@
 {
   "manifest_version": 3,
-  "name": "FishHelper MVP",
-  "version": "0.1.0",
-  "description": "Identify product pages, collect data, score profit, generate listing copy, and manage drafts.",
+  "name": "FishHelper 选品工作台",
+  "version": "0.3.0",
+  "optional_permissions": ["nativeMessaging"],
+  "description": "从 Chrome 工具栏打开 FishHelper 智能选品工作台。",
   "icons": {
     "16": "assets/logo.png",
     "32": "assets/logo.png",
     "48": "assets/logo.png",
     "128": "assets/logo.png"
   },
-  "permissions": ["storage", "activeTab", "tabs"],
-  "host_permissions": [
-    "https://*.goofish.com/*",
-    "https://*.xianyu.com/*",
-    "https://*.2.taobao.com/*",
-    "https://*.1688.com/*",
-    "https://*.yangkeduo.com/*",
-    "https://*.pinduoduo.com/*",
-    "https://*.taobao.com/*"
-  ],
+  "background": {
+    "service_worker": "background.js"
+  },
   "action": {
-    "default_title": "FishHelper MVP",
-    "default_popup": "popup.html",
+    "default_title": "打开 FishHelper 选品工作台",
     "default_icon": {
       "16": "assets/logo.png",
       "32": "assets/logo.png",
-      "48": "assets/logo.png"
+      "48": "assets/logo.png",
+      "128": "assets/logo.png"
     }
-  },
-  "options_page": "options.html",
-  "content_scripts": [
-    {
-      "matches": [
-        "https://*.goofish.com/*",
-        "https://*.xianyu.com/*",
-        "https://*.2.taobao.com/*",
-        "https://*.1688.com/*",
-        "https://*.yangkeduo.com/*",
-        "https://*.pinduoduo.com/*",
-        "https://*.taobao.com/*"
-      ],
-      "js": ["content-script.js"],
-      "run_at": "document_idle"
-    }
-  ]
+  }
 }

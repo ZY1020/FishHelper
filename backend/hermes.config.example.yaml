@@ -1,0 +1,15 @@
+mcp_servers:
+  fishhelper:
+    url: "http://127.0.0.1:8765/mcp"
+    protocol: legacy
+    skip_preflight: true
+    headers:
+      Authorization: "Bearer ${FISHHELPER_API_TOKEN}"
+    tools:
+      include: [start_research, get_task, clarify_research, get_report, get_product_evidence, search_knowledge, compose_listing_copy]
+      resources: false
+      prompts: false
+skills:
+  external_dirs:
+    # Replace this example with the absolute path on your computer.
+    - "C:/path/to/FishHelper/backend/hermes-skills"
